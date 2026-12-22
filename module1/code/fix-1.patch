@@ -1,0 +1,67 @@
+diff --git a/catalog/models.py b/catalog/models.py
+index 31bbca3..3598b11 100644
+--- a/catalog/models.py
++++ b/catalog/models.py
+@@ -51,7 +51,7 @@ class Product(models.Model):
+     @property
+     def ingredient_names(self):
+         """재료 이름을 가나다순으로 최대 3개, 나머지는 '외 N개'로 줄인다. (요구사항 R3)"""
+-        names = [i.name for i in self.ingredients.order_by("name")]
++        names = sorted(i.name for i in self.ingredients.all())  # 미리 읽은 재료를 다시 조회하지 않고 정렬한다
+         if len(names) <= 3:
+             return ", ".join(names)
+         return f"{', '.join(names[:3])} 외 {len(names) - 3}개"
+@@ -59,13 +59,18 @@ class Product(models.Model):
+     @property
+     def stock_total(self):
+         """영업 중인 매장의 재고만 더한다. 휴업 매장 재고는 팔 수 없으므로 빼야 한다. (요구사항 R4)"""
++        if hasattr(self, "open_stock"):  # 목록에서 미리 구한 합계
++            return self.open_stock or 0
+         total = self.stocks.filter(store__is_open=True).aggregate(total=Sum("quantity"))["total"]
+         return total or 0
+ 
+     @property
+     def rating_summary(self):
+         """숨김 리뷰를 뺀 평균 별점을 소수 첫째 자리까지(둘째 자리에서 반올림) 보여 준다. (요구사항 R5)"""
+-        agg = self.reviews.filter(is_hidden=False).aggregate(total=Sum("rating"), count=Count("id"))
++        if hasattr(self, "rating_count"):  # 목록에서 미리 구한 값
++            agg = {"total": self.rating_total, "count": self.rating_count}
++        else:
++            agg = self.reviews.filter(is_hidden=False).aggregate(total=Sum("rating"), count=Count("id"))
+         if not agg["count"]:
+             return "리뷰 없음"
+         average = (Decimal(agg["total"]) / Decimal(agg["count"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+diff --git a/catalog/views.py b/catalog/views.py
+index 7a22d41..f31d73b 100644
+--- a/catalog/views.py
++++ b/catalog/views.py
+@@ -1,9 +1,9 @@
+ """본사 화면: 홈과 상품 목록. 상품 상세·회원 등급·장바구니·주문 화면은 shop_views.py에 있다."""
+ 
+-from django.db.models import Count, Q
++from django.db.models import Count, OuterRef, Q, Subquery, Sum
+ from django.shortcuts import get_object_or_404, render
+ 
+-from .models import Category, Product, Review, Store
++from .models import Category, Product, Review, Stock, Store
+ 
+ 
+ def category_nav():
+@@ -32,6 +32,17 @@ def product_list(request):
+     if slug:
+         selected = get_object_or_404(Category, slug=slug)
+         products = products.filter(category=selected)
++    # 행마다 따로 조회하지 않도록 종류와 재료를 미리 읽는다
++    products = products.select_related("category").prefetch_related("ingredients")
++    # 재고 합계는 영업 중인 매장만(R4). 요청마다 새로 계산한다(R7)
++    open_stocks = Stock.objects.filter(product=OuterRef("pk"), store__is_open=True).values("product")
++    products = products.annotate(open_stock=Subquery(open_stocks.annotate(total=Sum("quantity")).values("total")))
++    # 별점은 숨김 리뷰를 뺀 합계와 개수를 구한다(R5). 재고와 따로 서브쿼리로 구해야 합계가 부풀지 않는다
++    visible = Review.objects.filter(product=OuterRef("pk"), is_hidden=False).values("product")
++    products = products.annotate(
++        rating_total=Subquery(visible.annotate(total=Sum("rating")).values("total")),
++        rating_count=Subquery(visible.annotate(count=Count("id")).values("count")),
++    )
+     context = {
+         "products": products,
+         "categories": category_nav(),

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(docs/**)",
+      "Edit(harness/**/*.py)",
+      "Edit(catalog/tests/factories.py)",
+      "Edit(catalog/tests/pages.py)",
+      "Edit(catalog/tests/pricing_flow.py)",
+      "Edit(reservations/tests/flow.py)",
+      "Edit(catalog/seeding.py)",
+      "Edit(reservations/seeding.py)",
+      "Edit(bakery/diagnostics.py)"
+    ],
+    "allow": [
+      "Edit(notes/**)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe harness\\check.py *)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe harness\\measure.py *)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe harness\\mutate.py *)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe manage.py check)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe manage.py test)",
+      "Bash(.venv/Scripts/python.exe harness/check.py *)",
+      "Bash(.venv/Scripts/python.exe harness/measure.py *)",
+      "Bash(.venv/Scripts/python.exe harness/mutate.py *)",
+      "Bash(.venv/Scripts/python.exe manage.py check)",
+      "Bash(.venv/Scripts/python.exe manage.py test)"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "bakery-lab-measure/3",
+  "problem": 1,
+  "label": "after",
+  "created_at": "2026-12-22T14:58:12+09:00",
+  "git": {
+    "commit": "f1e5110",
+    "describe": "baseline-1-1-gf1e5110",
+    "dirty": false,
+    "changed_files": []
+  },
+  "environment": {
+    "python": "3.13.18",
+    "django": "6.0.10",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "data": {
+    "sha256": "c9df21e765bdca76f0e8f2f313ff5c1c4ba6772162eb9fb3bbe117631e7120e6",
+    "products_active": 600,
+    "products_inactive": 15,
+    "by_category": {
+      "cake": 20,
+      "sandwich": 40,
+      "bread": 120,
+      "pastry": 180,
+      "cookie": 240
+    },
+    "stores": 8,
+    "stores_open": 6,
+    "reviews": 2093,
+    "reviews_hidden": 206,
+    "stocks": 2792
+  },
+  "tools": {
+    "harness/measure.py": "c8cfc332e3e4",
+    "harness/problems/p1_product_list.py": "15f5dc5467b6",
+    "harness/core/results.py": "03e77da7cd48"
+  },
+  "conditions": {
+    "client": "Django 테스트 클라이언트(같은 프로세스), 로그인·세션 없음, DEBUG=False, 디버그 바 꺼짐",
+    "urls": {
+      "케이크": "/products/?category=cake",
+      "식빵·하드빵": "/products/?category=bread",
+      "전체": "/products/"
+    },
+    "warmup": 1,
+    "repeat": 5,
+    "table_hash": "세 목록의 read_rows 글자 + 상품 상세(종류 cake) 별점 글자, sha256 앞 12자"
+  },
+  "metrics": {
+    "케이크 쿼리 수": 4,
+    "케이크 행 수": 20,
+    "식빵·하드빵 쿼리 수": 4,
+    "식빵·하드빵 행 수": 120,
+    "전체 쿼리 수": 3,
+    "전체 행 수": 600,
+    "케이크 시간 중앙값(ms)": 8.6,
+    "식빵·하드빵 시간 중앙값(ms)": 25.1,
+    "전체 시간 중앙값(ms)": 108.3,
+    "케이크 표 해시": "e9bad7c44bfe",
+    "식빵·하드빵 표 해시": "d55869090d19",
+    "전체 표 해시": "9e5a321431b5",
+    "상세 별점 표 해시": "c109d82e2be6"
+  },
+  "raw": {
+    "케이크 시간(ms)": [
+      8.2,
+      8.2,
+      8.6,
+      9.0,
+      9.3
+    ],
+    "식빵·하드빵 시간(ms)": [
+      25.1,
+      25.2,
+      25.1,
+      25.1,
+      29.3
+    ],
+    "전체 시간(ms)": [
+      109.3,
+      108.3,
+      134.4,
+      105.3,
+      105.4
+    ],
+    "상세 별점": [
+      [
+        "cake-001",
+        "2.0 (1)"
+      ],
+      [
+        "cake-002",
+        "3.3 (4)"
+      ],
+      [
+        "cake-003",
+        "4.6 (5)"
+      ],
+      [
+        "cake-004",
+        "4.0 (1)"
+      ],
+      [
+        "cake-005",
+        "4.0 (5)"
+      ],
+      [
+        "cake-006",
+        "리뷰 없음"
+      ],
+      [
+        "cake-007",
+        "리뷰 없음"
+      ],
+      [
+        "cake-008",
+        "4.5 (4)"
+      ],
+      [
+        "cake-009",
+        "4.6 (5)"
+      ],
+      [
+        "cake-010",
+        "리뷰 없음"
+      ],
+      [
+        "cake-011",
+        "4.0 (5)"
+      ],
+      [
+        "cake-012",
+        "4.0 (4)"
+      ],
+      [
+        "cake-013",
+        "리뷰 없음"
+      ],
+      [
+        "cake-014",
+        "4.0 (5)"
+      ],
+      [
+        "cake-015",
+        "4.7 (3)"
+      ],
+      [
+        "cake-016",
+        "4.0 (1)"
+      ],
+      [
+        "cake-017",
+        "4.0 (2)"
+      ],
+      [
+        "cake-018",
+        "4.6 (5)"
+      ],
+      [
+        "cake-019",
+        "4.0 (3)"
+      ],
+      [
+        "cake-020",
+        "3.3 (3)"
+      ]
+    ]
+  }
+}
