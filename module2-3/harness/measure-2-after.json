@@ -1,0 +1,77 @@
+{
+  "schema": "bakery-lab-measure/3",
+  "problem": 2,
+  "label": "after",
+  "created_at": "2026-12-22T15:54:46+09:00",
+  "git": {
+    "commit": "736e8cf",
+    "describe": "baseline-2-1-g736e8cf",
+    "dirty": false,
+    "changed_files": []
+  },
+  "environment": {
+    "python": "3.13.18",
+    "django": "6.0.10",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "data": {
+    "sha256": "c9df21e765bdca76f0e8f2f313ff5c1c4ba6772162eb9fb3bbe117631e7120e6",
+    "products_active": 600,
+    "products_inactive": 15,
+    "by_category": {
+      "cake": 20,
+      "sandwich": 40,
+      "bread": 120,
+      "pastry": 180,
+      "cookie": 240
+    },
+    "stores": 8,
+    "stores_open": 6,
+    "reviews": 2093,
+    "reviews_hidden": 206,
+    "stocks": 2792
+  },
+  "tools": {
+    "harness/measure.py": "c8cfc332e3e4",
+    "harness/problems/p2_member_price.py": "bdbbcfac9908",
+    "harness/core/results.py": "03e77da7cd48"
+  },
+  "conditions": {
+    "product": "walnut-campagne (4,350원)",
+    "quantity": 2,
+    "tier": "gold",
+    "override": "gold 15%"
+  },
+  "metrics": {
+    "장바구니 단가": 3910,
+    "상세 회원가": 3910,
+    "설정 반영 화면": 5,
+    "화면 수": 5,
+    "설정 참조": 1,
+    "하드코딩": 0,
+    "15%로 바꿀 곳": 1
+  },
+  "raw": {
+    "screens_now": {
+      "list": "3,910원",
+      "detail": "3,910원",
+      "cart_unit": "3,910원",
+      "cart_line": "7,820원",
+      "cart_total": "7,820원",
+      "order_unit": "3,910원",
+      "order_total": "7,820원",
+      "banner": "골드 회원 10% 할인"
+    },
+    "screens_15": {
+      "목록": "3,690원",
+      "상세": "3,690원",
+      "장바구니": "3,690원",
+      "주문": "3,690원",
+      "헤더 배너": "골드 회원 15% 할인"
+    },
+    "setting_reads": [
+      "catalog/templatetags/member.py:15"
+    ],
+    "literals": []
+  }
+}

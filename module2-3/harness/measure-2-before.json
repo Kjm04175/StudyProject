@@ -1,0 +1,91 @@
+{
+  "schema": "bakery-lab-measure/3",
+  "problem": 2,
+  "label": "before",
+  "created_at": "2026-12-22T15:49:29+09:00",
+  "git": {
+    "commit": "2c280aa",
+    "describe": "baseline-1-4-g2c280aa-dirty",
+    "dirty": true,
+    "changed_files": [
+      "CLAUDE.md",
+      "catalog/tests/test_1_features.py",
+      "catalog/tests/test_1_problem.py",
+      "harness/CONTRACT-2.md",
+      "harness/CONTRACT-3.md",
+      "notes/keep-2.md",
+      "notes/keep-3.md",
+      "notes/problems.md"
+    ]
+  },
+  "environment": {
+    "python": "3.13.18",
+    "django": "6.0.10",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "data": {
+    "sha256": "c9df21e765bdca76f0e8f2f313ff5c1c4ba6772162eb9fb3bbe117631e7120e6",
+    "products_active": 600,
+    "products_inactive": 15,
+    "by_category": {
+      "cake": 20,
+      "sandwich": 40,
+      "bread": 120,
+      "pastry": 180,
+      "cookie": 240
+    },
+    "stores": 8,
+    "stores_open": 6,
+    "reviews": 2093,
+    "reviews_hidden": 206,
+    "stocks": 2792
+  },
+  "tools": {
+    "harness/measure.py": "c8cfc332e3e4",
+    "harness/problems/p2_member_price.py": "bdbbcfac9908",
+    "harness/core/results.py": "03e77da7cd48"
+  },
+  "conditions": {
+    "product": "walnut-campagne (4,350원)",
+    "quantity": 2,
+    "tier": "gold",
+    "override": "gold 15%"
+  },
+  "metrics": {
+    "장바구니 단가": 3920,
+    "상세 회원가": 3910,
+    "설정 반영 화면": 2,
+    "화면 수": 5,
+    "설정 참조": 2,
+    "하드코딩": 3,
+    "15%로 바꿀 곳": 4
+  },
+  "raw": {
+    "screens_now": {
+      "list": "3,910원",
+      "detail": "3,910원",
+      "cart_unit": "3,920원",
+      "cart_line": "7,840원",
+      "cart_total": "7,840원",
+      "order_unit": "3,910원",
+      "order_total": "7,820원",
+      "banner": "골드 회원 10% 할인"
+    },
+    "screens_15": {
+      "목록": "3,690원",
+      "상세": "3,690원",
+      "장바구니": "3,920원",
+      "주문": "3,910원",
+      "헤더 배너": "골드 회원 10% 할인"
+    },
+    "setting_reads": [
+      "catalog/shop_views.py:17",
+      "catalog/templatetags/member.py:16"
+    ],
+    "literals": [
+      "catalog/shop_views.py:70 (unit_price = int(Decimal(product.price * 0.9).quantize(Decim)",
+      "catalog/shop_views.py:92 (unit_price = int(product.price * 0.9) // 10 * 10  # 골드 10% 할)",
+      "templates/partials/header_extra.html:11 ({% if member_tier == \"gold\" %}<span class=\"banner\" id=\"membe)"
+    ]
+  }
+}

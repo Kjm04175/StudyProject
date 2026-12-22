@@ -1,0 +1,102 @@
+{
+  "schema": "bakery-lab-measure/3",
+  "problem": 3,
+  "label": "after",
+  "created_at": "2026-12-22T15:55:57+09:00",
+  "git": {
+    "commit": "5608e05",
+    "describe": "fixed-2-1-g5608e05",
+    "dirty": false,
+    "changed_files": []
+  },
+  "environment": {
+    "python": "3.13.18",
+    "django": "6.0.10",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "data": {
+    "sha256": "c9df21e765bdca76f0e8f2f313ff5c1c4ba6772162eb9fb3bbe117631e7120e6",
+    "products_active": 600,
+    "products_inactive": 15,
+    "by_category": {
+      "cake": 20,
+      "sandwich": 40,
+      "bread": 120,
+      "pastry": 180,
+      "cookie": 240
+    },
+    "stores": 8,
+    "stores_open": 6,
+    "reviews": 2093,
+    "reviews_hidden": 206,
+    "stocks": 2792
+  },
+  "tools": {
+    "harness/measure.py": "c8cfc332e3e4",
+    "harness/problems/p3_pickup.py": "0ff880f34602",
+    "harness/core/results.py": "03e77da7cd48"
+  },
+  "conditions": {
+    "store": "본점 08:00~20:00 월요일 휴무",
+    "product": "walnut-campagne (본점 하루 한도 12개)",
+    "now": "2026-12-01 14:00",
+    "cases": "docs/request-3.md의 경우 + 경계(한도를 딱 채움 · 다른 날)"
+  },
+  "metrics": {
+    "확인한 경우": 5,
+    "규칙과 같은 경우": 5,
+    "휴무 요일 경우": 2,
+    "휴무 요일 경우 중 맞음": 2,
+    "하루 한도 경우": 3,
+    "하루 한도 경우 중 맞음": 3
+  },
+  "raw": {
+    "cases": [
+      {
+        "group": "C1",
+        "what": "휴무 요일인 월요일 픽업",
+        "pickup": "2026-12-07 11:00",
+        "quantity": 2,
+        "expected": "선택한 날(월요일)은 본점 휴무일입니다.",
+        "shown": "선택한 날(월요일)은 본점 휴무일입니다.",
+        "ok": true
+      },
+      {
+        "group": "C1",
+        "what": "휴무가 아닌 일요일 픽업",
+        "pickup": "2026-12-06 11:00",
+        "quantity": 2,
+        "expected": "예약 완료",
+        "shown": "예약 완료: 확인 번호 P00001",
+        "ok": true
+      },
+      {
+        "group": "C2",
+        "what": "같은 날 다른 시각 — 한도를 넘는 수량(10 + 3 > 12)",
+        "pickup": "2026-12-02 12:00",
+        "quantity": 3,
+        "expected": "선택한 날의 예약 가능 수량을 넘었습니다(남은 수량 2개).",
+        "shown": "선택한 날의 예약 가능 수량을 넘었습니다(남은 수량 2개).",
+        "ok": true
+      },
+      {
+        "group": "C2",
+        "what": "같은 날 다른 시각 — 한도를 딱 채우는 수량(10 + 2 = 12)",
+        "pickup": "2026-12-02 12:00",
+        "quantity": 2,
+        "expected": "예약 완료",
+        "shown": "예약 완료: 확인 번호 P00002",
+        "ok": true
+      },
+      {
+        "group": "C2",
+        "what": "다른 날의 예약은 세지 않는다",
+        "pickup": "2026-12-02 12:00",
+        "quantity": 10,
+        "expected": "예약 완료",
+        "shown": "예약 완료: 확인 번호 P00002",
+        "ok": true
+      }
+    ]
+  }
+}
